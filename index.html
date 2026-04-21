@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate CSS Lab 1-15</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --card-bg: rgba(15, 20, 28, 0.8);
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --accent: #ff007a;
+            --text: #e0e6ed;
+        }
+
+        * { box-sizing: border-box; cursor: default; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ПРИКОЛЮХА: Живой фон */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #101520 0%, #05070a 100%);
+            z-index: -2;
+        }
+
+        /* №13 PRELOADER & №6 LOADER */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: 1s ease;
+        }
+        .loader-ring {
+            width: 80px; height: 80px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--primary);
+            border-right: 2px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            filter: drop-shadow(0 0 15px var(--primary));
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* №12 PARALLAX & №15 PROJECT */
+        .parallax-header {
+            height: 500px;
+            background: linear-gradient(to bottom, rgba(5,7,10,0.2), var(--bg)),
+                        url('https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?q=80&w=1600&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+        }
+        .parallax-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.5));
+        }
+
+        /* №8 NAVIGATION & №11 BURGER */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(5, 7, 10, 0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 15px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none; color: var(--text);
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            letter-spacing: 2px; position: relative; transition: 0.3s;
+        }
+        .nav-links a::after {
+            content: ""; position: absolute; width: 0; height: 1px;
+            bottom: -5px; left: 0; background: var(--primary); transition: 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; box-shadow: 0 0 10px var(--primary); }
+
+        .burger {
+            width: 30px; height: 20px; cursor: pointer;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .burger span { height: 2px; width: 100%; background: var(--primary); transition: 0.4s; box-shadow: 0 0 5px var(--primary); }
+        .burger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        /* GRID SYSTEM */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; padding: 50px; max-width: 1400px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 24px; padding: 40px;
+            position: relative; overflow: hidden;
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        /* Приколюха: неоновая рамка при наведении */
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+        }
+
+        .task-num {
+            position: absolute; top: 20px; right: 20px;
+            font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+            color: var(--primary); opacity: 0.6;
+        }
+
+        /* №1, №2, №5 - Элементы управления */
+        .btn-action {
+            padding: 15px 35px; border-radius: 50px; border: none;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: white; font-weight: bold; text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            letter-spacing: 1px; transition: 0.4s; cursor: pointer;
+        }
+        .btn-action:hover {
+            transform: scale(1.1); /* №2 */
+            box-shadow: 0 0 20px var(--accent);
+            filter: hue-rotate(45deg); /* №1 (изменение цвета) */
+        }
+
+        /* №5 PULSE */
+        .pulse-box {
+            width: 12px; height: 12px; background: var(--primary);
+            border-radius: 50%; margin: 20px auto;
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.7); }
+            70% { transform: scale(1.2); box-shadow: 0 0 0 15px rgba(0, 242, 255, 0); }
+            100% { transform: scale(1); }
+        }
+
+        /* №4 ДВИЖЕНИЕ */
+        .track { width: 100%; height: 2px; background: rgba(255,255,255,0.1); margin: 30px 0; position: relative; }
+        .glow-point {
+            width: 10px; height: 10px; background: var(--primary);
+            border-radius: 50%; position: absolute; top: -4px;
+            box-shadow: 0 0 15px var(--primary);
+            animation: move-point 3s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        @keyframes move-point { from { left: 0%; } to { left: calc(100% - 10px); } }
+
+        /* №10 SLIDER */
+        .modern-slider {
+            width: 100%; height: 150px; border-radius: 16px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .slides { display: flex; width: 300%; animation: slide-anim 10s infinite; height: 100%; }
+        .slide { width: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-family: 'Orbitron'; }
+
+        /* №14 IMAGE EFFECTS */
+        .img-wrap {
+            width: 100%; height: 200px; border-radius: 16px; overflow: hidden; position: relative;
+        }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .img-wrap:hover img { transform: scale(1.2) rotate(-5deg); filter: grayscale(1) brightness(0.5); }
+        .img-wrap::after {
+            content: "EXPLORE"; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); opacity: 0; transition: 0.4s;
+            font-family: 'Orbitron'; color: var(--primary); letter-spacing: 5px;
+        }
+        .img-wrap:hover::after { opacity: 1; }
+
+        /* №7 APPEARANCE */
+        .reveal-up { animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* №9 RIPPLE */
+        .btn-ripple { position: relative; overflow: hidden; }
+        .ripple {
+            position: absolute; background: rgba(255,255,255,0.3);
+            border-radius: 50%; transform: scale(0); animation: ripple 0.6s linear;
+        }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="task-num">№6 & №13</div>
+        <div class="loader-ring"></div>
+        <p style="margin-top: 20px; font-family: 'Orbitron'; font-size: 0.6rem; letter-spacing: 5px; color: var(--primary);">System Online</p>
+    </div>
+
+    <header class="parallax-header">
+        <div class="task-num" style="top: 100px; opacity: 1;">№12 & №15</div>
+        <h1>LAB-2026</h1>
+        <p style="letter-spacing: 3px; font-size: 0.8rem; opacity: 0.7;">CSS ANIMATION FRAMEWORK</p>
+    </header>
+
+    <nav>
+        <div class="burger" onclick="this.classList.toggle('active')">
+            <span class="task-num" style="top: -25px; left: 0; opacity: 1;">№11</span>
+            <span></span><span></span><span></span>
+        </div>
+        <div class="nav-links">
+            <span class="task-num" style="top: -25px; right: 0; opacity: 1;">№8</span>
+            <a href="#">Network</a>
+            <a href="#">Modules</a>
+            <a href="#">Security</a>
+        </div>
+    </nav>
+
+    <div class="grid">
+        
+        <div class="card reveal-up" style="animation-delay: 0.1s;">
+            <div class="task-num">№1 & №2</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Interaction</h3>
+            <button class="btn-action">Upgrade</button>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.2s;">
+            <div class="task-num">№3</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Data Breach</h3>
+            <div style="padding: 15px; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; cursor: help;">
+                <p style="opacity: 0.3; font-size: 0.8rem;">Hover to decrypt</p>
+                <p class="hidden-msg" style="opacity: 0; transition: 0.5s; color: var(--primary); font-weight: bold;">[ ACCESS GRANTED ]</p>
+            </div>
+            <style>.card:hover .hidden-msg { opacity: 1; }</style>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.3s;">
+            <div class="task-num">№4</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Signal Flow</h3>
+            <div class="track"><div class="glow-point"></div></div>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.4s;">
+            <div class="task-num">№5</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Live Feed</h3>
+            <div class="pulse-box"></div>
+            <p style="text-align: center; font-size: 0.7rem; color: var(--primary);">Active Session</p>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.5s;">
+            <div class="task-num">№9</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Touch Pulse</h3>
+            <button class="btn-action btn-ripple" onclick="createRipple(event)">Execute</button>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.6s;">
+            <div class="task-num">№10</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Core Status</h3>
+            <div class="modern-slider">
+                <div class="slides">
+                    <div class="slide" style="color: var(--primary);">STABLE</div>
+                    <div class="slide" style="color: var(--accent);">WARNING</div>
+                    <div class="slide" style="color: var(--secondary);">REBOOTING</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.7s;">
+            <div class="task-num">№14</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">Visual Matrix</h3>
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400&auto=format&fit=crop" alt="tech">
+            </div>
+        </div>
+
+        <div class="card reveal-up" style="animation-delay: 0.8s;">
+            <div class="task-num">№6 & №7</div>
+            <h3 style="font-family: 'Orbitron'; font-size: 1rem;">System Launch</h3>
+            <div class="loader-ring" style="width: 40px; height: 40px; margin: 10px auto;"></div>
+            <p style="font-size: 0.7rem; opacity: 0.5;">Staggered reveal applied</p>
+        </div>
+
+    </div>
+
+    <script>
+        // №13 Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const p = document.getElementById('preloader');
+                p.style.opacity = '0';
+                p.style.transform = 'scale(1.2)';
+                setTimeout(() => p.remove(), 1000);
+            }, 2000);
+        });
+
+        // №9 Ripple Effect
+        function createRipple(event) {
+            const btn = event.currentTarget;
+            const circle = document.createElement("span");
+            const d = Math.max(btn.clientWidth, btn.clientHeight);
+            const r = d / 2;
+            const rect = btn.getBoundingClientRect();
+
+            circle.style.width = circle.style.height = `${d}px`;
+            circle.style.left = `${event.clientX - rect.left - r}px`;
+            circle.style.top = `${event.clientY - rect.top - r}px`;
+            circle.classList.add("ripple");
+
+            const prev = btn.getElementsByClassName("ripple")[0];
+            if (prev) prev.remove();
+            btn.appendChild(circle);
+        }
+    </script>
+</body>
+</html>
